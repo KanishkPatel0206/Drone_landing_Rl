@@ -1,0 +1,24 @@
+# ---- required to RUN any trained model (local_arena.py --policy hybrid/pid_rl/full_rl,
+#      evaluate.py, vision_check.py) ----
+numpy
+pybullet
+opencv-contrib-python   # NOTE: do NOT also install opencv-python -- they conflict on the cv2.aruco namespace
+# All live-inference paths (hybrid's RL residual, full_rl, pid_rl) are pure-numpy
+# (policy_weights.py / full_rl_policy_weights.py / best_gains*.json) -- none of them
+# need gymnasium/stable-baselines3/torch just to RUN a trained model.
+
+# ---- only needed for gain_search.py (CMA-ES PID/attitude gain search) ----
+cma
+
+# ---- launcher_gui.py uses tkinter, which ships with standard Python on
+# Windows/most installs. If it's missing (some minimal Linux Python
+# installs), install your distro's python3-tk package.
+
+# ---- only needed to TRAIN or RE-EXPORT any of the RL models ----
+# train.py + export_policy.py             (hybrid: PID + RL residual)
+# train_full_rl.py + export_full_rl_policy.py   (full_rl: 100% learned)
+# train_pid_rl.py                          (pid_rl: PPO-based PID gain search)
+gymnasium
+stable-baselines3
+torch
+tensorboard

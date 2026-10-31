@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Training checkpoints (30 intermediate files, ~5 MB) - keep only final ppo_landing.zip
+checkpoints/
+
+# Logs / tensorboard
+runs/
+tensorboard/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
