@@ -1,6 +1,33 @@
 # Autonomous Drone Precision Landing on a Moving Rover
 
-A PyBullet-based autonomous quadcopter landing system that lands a drone on a continuously moving rover pad. The project combines computer vision, state estimation, cascaded PID control, and three RL-related control modes:
+A simulated quadcopter uses its camera to find a marker on a moving rover, follows it and lands on top. A PID controller does the flying, and a small neural network trained with reinforcement learning (PPO) corrects it.
+
+![The drone follows the rover and lands on it](assets/landing.gif)
+
+## Results
+
+Landings out of 50 random tests at each difficulty, measured with `evaluate.py`:
+
+| Difficulty | PID only | PID + reinforcement learning |
+|---|---|---|
+| Easy (0.0) | 21 (42%) | **37 (74%)** |
+| Medium (0.5) | 8 (16%) | **22 (44%)** |
+| Hard (1.0) | 1 (2%) | **10 (20%)** |
+
+The learned correction helps at every level, but landing is not reliable yet, especially when the rover moves fast. Difficulty sets how fast the rover moves and how far away the drone starts. `evaluate.py` uses hard; change `fixed_difficulty` in that file for the others.
+
+## Quick start
+
+```bash
+git clone https://github.com/KanishkPatel0206/Drone_landing_Rl.git
+cd Drone_landing_Rl
+pip install -r requirements.txt
+python launcher_gui.py
+```
+
+To repeat the hard tests: `python evaluate.py --rl --episodes 50` (leave out `--rl` for PID only).
+
+## Control modes
 
 - **Hybrid RL** — PID controller + PPO residual acceleration correction.
 - **Full RL** — PPO learns the landing guidance policy without the hand-coded landing state machine.
@@ -58,7 +85,7 @@ After exporting a trained policy, live inference uses NumPy weights/files, so Py
 # 2. Project Structure
 
 ```text
-Intra/
+Drone_landing_Rl/
 ├── launcher_gui.py             # Tkinter GUI for training, evaluation and live runs
 │
 ├── local_arena.py              # Standard PyBullet live arena
@@ -90,7 +117,7 @@ Intra/
 ├── check_marker.py             # ArUco marker checks
 ├── aruco_marker.png            # ArUco target texture
 ├── requirements.txt            # Python dependencies
-└── checkpoints/                # Saved PPO checkpoints, if present
+└── checkpoints/                # Saved PPO checkpoints, created by training
 ```
 
 ---
